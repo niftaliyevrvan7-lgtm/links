@@ -1,0 +1,302 @@
+import { useState } from "react";
+
+const courses = {
+  cyber: [
+    {
+      id: "c1",
+      title: "Kibertəhlükəsizliyə Giriş",
+      icon: "🛡️",
+      level: "Başlanğıc",
+      lessons: [
+        { id: "c1l1", title: "Kibertəhlükəsizlik nədir?", content: "Kibertəhlükəsizlik — kompüter sistemlərini, şəbəkələri və məlumatları rəqəmsal hücumlardan qoruma elmidir. Əsas sahələr: şəbəkə təhlükəsizliyi, tətbiq təhlükəsizliyi, məlumat şifrələməsi.", quiz: [{ q: "Kibertəhlükəsizliyin əsas məqsədi nədir?", options: ["Sürət artırmaq", "Sistemləri hücumlardan qorumaq", "Proqram yazmaq", "İnternet sürətini artırmaq"], answer: 1 }] },
+        { id: "c1l2", title: "Şifrə təhlükəsizliyi", content: "Güclü şifrə: ən az 12 simvol, böyük/kiçik hərf, rəqəm və xüsusi simvol ehtiva etməlidir. Eyni şifrəni bir neçə saytda istifadə etmək böyük risklər yaradır.", quiz: [{ q: "Güclü şifrə minimum neçə simvol olmalıdır?", options: ["6", "8", "12", "4"], answer: 2 }] },
+        { id: "c1l3", title: "Phishing hücumları", content: "Phishing — istifadəçiləri aldadaraq şəxsi məlumatlarını əldə etmə metodudur. Saxta e-poçtlar, veb-saytlar vasitəsilə həyata keçirilir. Həmişə göndərənin ünvanını yoxlayın.", quiz: [{ q: "Phishing nədir?", options: ["Virus növü", "Aldatma yolu ilə məlumat oğurluğu", "Şifrə növü", "Şəbəkə protokolu"], answer: 1 }] },
+      ]
+    },
+    {
+      id: "c2",
+      title: "Şəbəkə Təhlükəsizliyi",
+      icon: "🌐",
+      level: "Orta",
+      lessons: [
+        { id: "c2l1", title: "Firewall nədir?", content: "Firewall — şəbəkə trafikini izləyən və zərərli bağlantıları bloklayan təhlükəsizlik sistemidir. Hardware və software növləri mövcuddur.", quiz: [{ q: "Firewall-un əsas funksiyası nədir?", options: ["İnternet sürətini artırmaq", "Şəbəkə trafikini filtrləmək", "Fayl saxlamaq", "E-poçt göndərmək"], answer: 1 }] },
+        { id: "c2l2", title: "VPN istifadəsi", content: "VPN (Virtual Private Network) — internet trafikinizi şifrələyərək anonim saxlayan texnologiyadır. İctimai Wi-Fi şəbəkələrində mütləq VPN istifadə edin.", quiz: [{ q: "VPN nə üçün istifadə olunur?", options: ["Sürəti artırmaq", "Məlumatı şifrələmək və gizliliyi qorumaq", "Oyun oynamaq", "Video izləmək"], answer: 1 }] },
+      ]
+    },
+    {
+      id: "c3",
+      title: "Etik Hakerlər (Ethical Hacking)",
+      icon: "💻",
+      level: "İrəli",
+      lessons: [
+        { id: "c3l1", title: "Penetrasiya testi nədir?", content: "Penetrasiya testi — sistemdəki zəif nöqtələri tapmaq üçün icazəli hücumlar həyata keçirməkdir. Qara, ağ və boz qutulu test növləri mövcuddur.", quiz: [{ q: "Penetrasiya testinin məqsədi nədir?", options: ["Sistemi pozmaq", "Zəif nöqtələri tapmaq", "Sürəti artırmaq", "Virus yaymaq"], answer: 1 }] },
+      ]
+    }
+  ],
+  trade: [
+    {
+      id: "t1",
+      title: "Treydingə Giriş",
+      icon: "📈",
+      level: "Başlanğıc",
+      lessons: [
+        { id: "t1l1", title: "Treydinq nədir?", content: "Treydinq — maliyyə bazarlarında aktivləri alıb-sataraq gəlir əldə etmə prosesidir. Əsas bazarlar: Forex, Kripto, Birja (Stocks), Əmtəə bazarı.", quiz: [{ q: "Treydinq nədir?", options: ["Proqram yazmaq", "Bazarda alqı-satqı etmək", "Bank işi", "Mühasibatlıq"], answer: 1 }] },
+        { id: "t1l2", title: "Texniki analiz əsasları", content: "Texniki analiz — keçmiş qiymət məlumatlarına əsaslanaraq gələcək hərəkəti proqnozlaşdırmaq metodudur. Şam qrafikləri, trend xətləri əsas alətlərdir.", quiz: [{ q: "Texniki analiz nəyə əsaslanır?", options: ["Xəbərlərə", "Keçmiş qiymət məlumatlarına", "Hissiyyata", "Rəylərə"], answer: 1 }] },
+        { id: "t1l3", title: "Risk idarəetməsi", content: "Heç vaxt kapitalınızın 1-2%-dən çoxunu bir ticarətdə riskə atmayın. Stop-loss qoyun. Emosional qərar verməyin. Risk:Mükafat nisbəti ən azı 1:2 olmalıdır.", quiz: [{ q: "Bir ticarətdə maksimum neçə % risk tövsiyə olunur?", options: ["10%", "5%", "1-2%", "50%"], answer: 2 }] },
+      ]
+    },
+    {
+      id: "t2",
+      title: "Kripto Treydinq",
+      icon: "₿",
+      level: "Orta",
+      lessons: [
+        { id: "t2l1", title: "Blockchain əsasları", content: "Blockchain — mərkəzləşdirilməmiş, dəyişdirilməz rəqəmsal qeyd kitabıdır. Bitcoin 2009-cu ildə Satoshi Nakamoto tərəfindən yaradılıb.", quiz: [{ q: "Bitcoin nə zaman yaradılıb?", options: ["2005", "2009", "2015", "2020"], answer: 1 }] },
+        { id: "t2l2", title: "Kripto indikatorlar", content: "RSI (0-100): 30-dan aşağı — alış siqnalı, 70-dən yuxarı — satış siqnalı. MACD — trend dəyişiklikləri üçün istifadə olunur. Moving Average — orta qiymət xətti.", quiz: [{ q: "RSI 30-dan aşağı olduqda bu nəyi bildirir?", options: ["Satış siqnalı", "Alış siqnalı", "Heç nə", "Dayandırma"], answer: 1 }] },
+      ]
+    },
+    {
+      id: "t3",
+      title: "Forex Treydinq",
+      icon: "💱",
+      level: "İrəli",
+      lessons: [
+        { id: "t3l1", title: "Forex bazarı nədir?", content: "Forex — dünyada ən böyük maliyyə bazarıdır, gündəlik dövriyyəsi 6+ trilyon dollardır. EUR/USD, GBP/USD ən çox işlənən cüt valyutalardır.", quiz: [{ q: "Forex bazarının gündəlik dövriyyəsi nə qədərdir?", options: ["1 milyard", "100 milyard", "6+ trilyon dollar", "1 trilyon"], answer: 2 }] },
+      ]
+    }
+  ]
+};
+
+export default function App() {
+  const [tab, setTab] = useState("home");
+  const [category, setCategory] = useState("cyber");
+  const [activeLesson, setActiveLesson] = useState(null);
+  const [activeCourse, setActiveCourse] = useState(null);
+  const [quizAnswer, setQuizAnswer] = useState(null);
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [progress, setProgress] = useState({});
+
+  const totalLessons = [...courses.cyber, ...courses.trade].reduce((a, c) => a + c.lessons.length, 0);
+  const completedCount = Object.keys(progress).length;
+  const progressPct = Math.round((completedCount / totalLessons) * 100);
+
+  function openLesson(course, lesson) {
+    setActiveCourse(course);
+    setActiveLesson(lesson);
+    setQuizAnswer(null);
+    setQuizSubmitted(false);
+    setTab("lesson");
+  }
+
+  function submitQuiz() {
+    if (quizAnswer === null) return;
+    setQuizSubmitted(true);
+    if (quizAnswer === activeLesson.quiz[0].answer) {
+      setProgress(p => ({ ...p, [activeLesson.id]: true }));
+    }
+  }
+
+  function goBack() {
+    setTab("courses");
+    setActiveLesson(null);
+  }
+
+  const levelColor = { "Başlanğıc": "#22c55e", "Orta": "#f59e0b", "İrəli": "#ef4444" };
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#0a0e1a", color: "#e2e8f0", fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
+      {/* Header */}
+      <div style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)", borderBottom: "1px solid #1e293b", padding: "0 20px" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 60 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ fontSize: 24 }}>⚡</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: "linear-gradient(135deg, #6366f1, #38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 14, color: "white" }}>RN</div>
+              <span style={{ fontWeight: 800, fontSize: 18, background: "linear-gradient(90deg, #818cf8, #38bdf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>RN Academy</span>
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 4 }}>
+            {[["home","🏠","Ana Səhifə"],["courses","📚","Dərslər"],["progress","📊","İrəliləyiş"]].map(([key, icon, label]) => (
+              <button key={key} onClick={() => setTab(key)} style={{ background: tab === key ? "#312e81" : "transparent", border: "none", color: tab === key ? "#a5b4fc" : "#94a3b8", padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600 }}>
+                {icon} {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "24px 20px" }}>
+
+        {/* HOME */}
+        {tab === "home" && (
+          <div>
+            <div style={{ textAlign: "center", padding: "40px 0 32px" }}>
+              <div style={{ width: 64, height: 64, borderRadius: 16, background: "linear-gradient(135deg, #6366f1, #38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 24, color: "white", margin: "0 auto 16px" }}>RN</div>
+              <h1 style={{ fontSize: 32, fontWeight: 800, margin: "0 0 12px", background: "linear-gradient(90deg, #818cf8, #38bdf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                RN Academy
+              </h1>
+              <p style={{ color: "#94a3b8", fontSize: 16, margin: "0 0 32px" }}>Başlanğıcdan irəli səviyyəyə qədər öyrən</p>
+              <button onClick={() => setTab("courses")} style={{ background: "linear-gradient(135deg, #6366f1, #38bdf8)", border: "none", color: "white", padding: "14px 32px", borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: "pointer" }}>
+                Öyrənməyə Başla 🚀
+              </button>
+            </div>
+
+            {/* Stats */}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginBottom: 32 }}>
+              {[
+                ["🛡️", courses.cyber.reduce((a,c)=>a+c.lessons.length,0), "Kiber Dərs"],
+                ["📈", courses.trade.reduce((a,c)=>a+c.lessons.length,0), "Trade Dərs"],
+                ["✅", completedCount, "Tamamlandı"]
+              ].map(([icon, val, label]) => (
+                <div key={label} style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: "20px", textAlign: "center" }}>
+                  <div style={{ fontSize: 28, marginBottom: 8 }}>{icon}</div>
+                  <div style={{ fontSize: 28, fontWeight: 800, color: "#818cf8" }}>{val}</div>
+                  <div style={{ fontSize: 13, color: "#64748b" }}>{label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Progress bar */}
+            <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: 20 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
+                <span style={{ fontWeight: 600 }}>Ümumi İrəliləyiş</span>
+                <span style={{ color: "#818cf8", fontWeight: 700 }}>{progressPct}%</span>
+              </div>
+              <div style={{ background: "#1e293b", borderRadius: 99, height: 10 }}>
+                <div style={{ background: "linear-gradient(90deg, #6366f1, #38bdf8)", height: 10, borderRadius: 99, width: `${progressPct}%`, transition: "width 0.5s" }} />
+              </div>
+              <div style={{ color: "#64748b", fontSize: 13, marginTop: 8 }}>{completedCount} / {totalLessons} dərs tamamlandı</div>
+            </div>
+          </div>
+        )}
+
+        {/* COURSES */}
+        {tab === "courses" && (
+          <div>
+            <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+              {[["cyber","🛡️ Kibertəhlükəsizlik"],["trade","📈 Treydinq"]].map(([key, label]) => (
+                <button key={key} onClick={() => setCategory(key)} style={{ background: category === key ? "linear-gradient(135deg, #6366f1, #38bdf8)" : "#0f172a", border: "1px solid " + (category === key ? "transparent" : "#1e293b"), color: "white", padding: "10px 20px", borderRadius: 10, cursor: "pointer", fontWeight: 600, fontSize: 14 }}>
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {courses[category].map(course => (
+              <div key={course.id} style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: 20, marginBottom: 16 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+                  <span style={{ fontSize: 32 }}>{course.icon}</span>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: 17 }}>{course.title}</div>
+                    <span style={{ fontSize: 12, background: levelColor[course.level] + "22", color: levelColor[course.level], padding: "2px 10px", borderRadius: 99, fontWeight: 600 }}>{course.level}</span>
+                  </div>
+                </div>
+                <div style={{ display: "grid", gap: 8 }}>
+                  {course.lessons.map((lesson, i) => {
+                    const done = progress[lesson.id];
+                    return (
+                      <button key={lesson.id} onClick={() => openLesson(course, lesson)} style={{ background: done ? "#052e16" : "#1e293b", border: "1px solid " + (done ? "#16a34a44" : "#334155"), borderRadius: 10, padding: "12px 16px", cursor: "pointer", color: "white", display: "flex", alignItems: "center", justifyContent: "space-between", textAlign: "left" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <span style={{ width: 26, height: 26, borderRadius: "50%", background: done ? "#16a34a" : "#334155", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700 }}>{done ? "✓" : i + 1}</span>
+                          <span style={{ fontSize: 14, fontWeight: 500 }}>{lesson.title}</span>
+                        </div>
+                        <span style={{ color: "#64748b", fontSize: 18 }}>›</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* LESSON */}
+        {tab === "lesson" && activeLesson && (
+          <div>
+            <button onClick={goBack} style={{ background: "none", border: "none", color: "#818cf8", cursor: "pointer", fontSize: 14, marginBottom: 20, padding: 0, display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
+              ‹ Geri qayıt
+            </button>
+            <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: 28, marginBottom: 20 }}>
+              <div style={{ fontSize: 13, color: "#818cf8", fontWeight: 600, marginBottom: 8 }}>{activeCourse?.title}</div>
+              <h2 style={{ margin: "0 0 20px", fontSize: 22, fontWeight: 800 }}>{activeLesson.title}</h2>
+              <div style={{ background: "#1e293b", borderRadius: 12, padding: 20, lineHeight: 1.8, fontSize: 15, color: "#cbd5e1" }}>
+                {activeLesson.content}
+              </div>
+            </div>
+
+            {/* Quiz */}
+            <div style={{ background: "#0f172a", border: "1px solid #312e81", borderRadius: 16, padding: 24 }}>
+              <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 16, color: "#818cf8" }}>🧠 Bilik Yoxlaması</div>
+              <div style={{ fontWeight: 600, marginBottom: 16, fontSize: 15 }}>{activeLesson.quiz[0].q}</div>
+              <div style={{ display: "grid", gap: 10 }}>
+                {activeLesson.quiz[0].options.map((opt, i) => {
+                  let bg = "#1e293b", border = "#334155", color = "#e2e8f0";
+                  if (quizSubmitted) {
+                    if (i === activeLesson.quiz[0].answer) { bg = "#052e16"; border = "#16a34a"; color = "#4ade80"; }
+                    else if (i === quizAnswer) { bg = "#2d0a0a"; border = "#ef4444"; color = "#f87171"; }
+                  } else if (quizAnswer === i) { bg = "#1e1b4b"; border = "#818cf8"; }
+                  return (
+                    <button key={i} disabled={quizSubmitted} onClick={() => setQuizAnswer(i)} style={{ background: bg, border: "1px solid " + border, borderRadius: 10, padding: "12px 16px", color, cursor: quizSubmitted ? "default" : "pointer", textAlign: "left", fontSize: 14, fontWeight: 500, transition: "all 0.2s" }}>
+                      {["A","B","C","D"][i]}. {opt}
+                    </button>
+                  );
+                })}
+              </div>
+              {!quizSubmitted ? (
+                <button onClick={submitQuiz} disabled={quizAnswer === null} style={{ marginTop: 16, background: quizAnswer === null ? "#1e293b" : "linear-gradient(135deg, #6366f1, #38bdf8)", border: "none", color: "white", padding: "12px 28px", borderRadius: 10, cursor: quizAnswer === null ? "not-allowed" : "pointer", fontWeight: 700, fontSize: 14 }}>
+                  Cavabı Yoxla
+                </button>
+              ) : (
+                <div style={{ marginTop: 16, padding: 14, borderRadius: 10, background: quizAnswer === activeLesson.quiz[0].answer ? "#052e16" : "#2d0a0a", border: "1px solid " + (quizAnswer === activeLesson.quiz[0].answer ? "#16a34a" : "#ef4444"), fontWeight: 600 }}>
+                  {quizAnswer === activeLesson.quiz[0].answer ? "✅ Düzgün cavab! Dərs tamamlandı." : "❌ Yanlış cavab. Dərsi yenidən oxu."}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* PROGRESS */}
+        {tab === "progress" && (
+          <div>
+            <h2 style={{ margin: "0 0 24px", fontSize: 22, fontWeight: 800 }}>📊 İrəliləyişin</h2>
+            <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: 24, marginBottom: 20 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
+                <span style={{ fontWeight: 700, fontSize: 16 }}>Ümumi Tərəqqi</span>
+                <span style={{ color: "#818cf8", fontWeight: 800, fontSize: 20 }}>{progressPct}%</span>
+              </div>
+              <div style={{ background: "#1e293b", borderRadius: 99, height: 14 }}>
+                <div style={{ background: "linear-gradient(90deg, #6366f1, #38bdf8)", height: 14, borderRadius: 99, width: `${progressPct}%`, transition: "width 0.5s" }} />
+              </div>
+              <div style={{ color: "#64748b", fontSize: 13, marginTop: 10 }}>{completedCount} / {totalLessons} dərs tamamlandı</div>
+            </div>
+
+            {Object.entries({ cyber: "🛡️ Kibertəhlükəsizlik", trade: "📈 Treydinq" }).map(([cat, label]) => {
+              const catCourses = courses[cat];
+              const catTotal = catCourses.reduce((a, c) => a + c.lessons.length, 0);
+              const catDone = catCourses.reduce((a, c) => a + c.lessons.filter(l => progress[l.id]).length, 0);
+              const pct = Math.round((catDone / catTotal) * 100);
+              return (
+                <div key={cat} style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 16, padding: 20, marginBottom: 16 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
+                    <span style={{ fontWeight: 700 }}>{label}</span>
+                    <span style={{ color: "#818cf8", fontWeight: 700 }}>{catDone}/{catTotal}</span>
+                  </div>
+                  <div style={{ background: "#1e293b", borderRadius: 99, height: 8 }}>
+                    <div style={{ background: cat === "cyber" ? "#6366f1" : "#38bdf8", height: 8, borderRadius: 99, width: `${pct}%` }} />
+                  </div>
+                  <div style={{ marginTop: 14, display: "grid", gap: 6 }}>
+                    {catCourses.map(course => course.lessons.map(lesson => (
+                      <div key={lesson.id} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: progress[lesson.id] ? "#4ade80" : "#64748b" }}>
+                        <span>{progress[lesson.id] ? "✅" : "⭕"}</span>
+                        <span>{lesson.title}</span>
+                      </div>
+                    )))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
